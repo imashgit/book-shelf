@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Wooden shelves in a naturally lit library">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf7ef"/>
+      <stop offset=".5" stop-color="#f4efe4"/>
+      <stop offset="1" stop-color="#e9dfd0"/>
+    </linearGradient>
+    <linearGradient id="warmLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff5d9" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#e7f1e5" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#f3dfb9" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8c6045"/>
+      <stop offset=".22" stop-color="#b4835e"/>
+      <stop offset=".48" stop-color="#9a6c4c"/>
+      <stop offset=".73" stop-color="#c09169"/>
+      <stop offset="1" stop-color="#76513b"/>
+    </linearGradient>
+    <linearGradient id="shelfWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9875f"/>
+      <stop offset="1" stop-color="#946442"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#98b48a"/>
+      <stop offset="1" stop-color="#6d8b72"/>
+    </linearGradient>
+    <filter id="softBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <pattern id="grain" width="90" height="90" patternUnits="userSpaceOnUse">
+      <path d="M0 24c24 4 38-4 58 0M0 56c26 5 44-5 72 0M8 12c20 3 28-3 44 0" stroke="#4b2d20" stroke-opacity=".05" fill="none" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#wall)"/>
+  <rect width="1600" height="900" fill="url(#grain)"/>
+  <path d="M0 0h1600v900H0z" fill="url(#warmLight)"/>
+
+  <!-- Natural light entering from a wall of windows. -->
+  <g opacity=".48" filter="url(#softBlur)">
+    <rect x="350" y="70" width="245" height="500" rx="12" fill="#fff0c7"/>
+    <rect x="625" y="55" width="245" height="520" rx="12" fill="#fff4d5"/>
+    <rect x="900" y="70" width="245" height="500" rx="12" fill="#fff0c7"/>
+  </g>
+  <g stroke="#f5e5c3" stroke-opacity=".32" stroke-width="5" fill="none">
+    <path d="M470 70v500M752 55v520M1022 70v500"/>
+    <path d="M350 270h245M625 265h245M900 270h245"/>
+  </g>
+
+  <!-- Far shelves. -->
+  <g opacity=".55">
+    <rect x="90" y="110" width="250" height="570" rx="8" fill="url(#wood)"/>
+    <rect x="1260" y="110" width="250" height="570" rx="8" fill="url(#wood)"/>
+    <g fill="url(#shelfWood)">
+      <rect x="105" y="125" width="220" height="11" rx="3"/>
+      <rect x="105" y="245" width="220" height="11" rx="3"/>
+      <rect x="105" y="365" width="220" height="11" rx="3"/>
+      <rect x="105" y="485" width="220" height="11" rx="3"/>
+      <rect x="105" y="605" width="220" height="11" rx="3"/>
+      <rect x="1275" y="125" width="220" height="11" rx="3"/>
+      <rect x="1275" y="245" width="220" height="11" rx="3"/>
+      <rect x="1275" y="365" width="220" height="11" rx="3"/>
+      <rect x="1275" y="485" width="220" height="11" rx="3"/>
+      <rect x="1275" y="605" width="220" height="11" rx="3"/>
+    </g>
+  </g>
+
+  <!-- Near wooden bookshelves, left. -->
+  <rect x="-45" y="45" width="330" height="820" rx="12" fill="url(#wood)" opacity=".96"/>
+  <rect x="-45" y="45" width="330" height="820" fill="url(#grain)" opacity=".55"/>
+  <g fill="url(#shelfWood)">
+    <rect x="-25" y="120" width="280" height="18" rx="5"/>
+    <rect x="-25" y="280" width="280" height="18" rx="5"/>
+    <rect x="-25" y="440" width="280" height="18" rx="5"/>
+    <rect x="-25" y="600" width="280" height="18" rx="5"/>
+    <rect x="-25" y="760" width="280" height="18" rx="5"/>
+  </g>
+  <g stroke="#3b241c" stroke-opacity=".25" stroke-width="2">
+    <path d="M-20 120h270M-20 280h270M-20 440h270M-20 600h270M-20 760h270"/>
+  </g>
+
+  <!-- Books on left shelves. -->
+  <g>
+    <rect x="5" y="42" width="22" height="78" rx="2" fill="#a64c45"/><rect x="30" y="32" width="18" height="88" rx="2" fill="#e1c174"/><rect x="52" y="49" width="24" height="71" rx="2" fill="#4f7665"/><rect x="80" y="38" width="17" height="82" rx="2" fill="#6375a3"/><rect x="101" y="45" width="23" height="75" rx="2" fill="#c98555"/><rect x="128" y="35" width="19" height="85" rx="2" fill="#8f5a79"/><rect x="151" y="48" width="21" height="72" rx="2" fill="#d9d0bd"/><rect x="177" y="40" width="24" height="80" rx="2" fill="#536b62"/><rect x="207" y="52" width="18" height="68" rx="2" fill="#b5574e"/>
+    <rect x="0" y="202" width="25" height="78" rx="2" fill="#745b91"/><rect x="29" y="195" width="18" height="85" rx="2" fill="#c6a668"/><rect x="51" y="211" width="22" height="69" rx="2" fill="#4f6f83"/><rect x="77" y="201" width="24" height="79" rx="2" fill="#a65d50"/><rect x="105" y="194" width="17" height="86" rx="2" fill="#6b8a71"/><rect x="126" y="208" width="23" height="72" rx="2" fill="#d6bd8b"/><rect x="153" y="200" width="20" height="80" rx="2" fill="#5e5473"/><rect x="178" y="212" width="21" height="68" rx="2" fill="#ad6848"/><rect x="204" y="197" width="22" height="83" rx="2" fill="#f0e9dc"/>
+    <rect x="4" y="363" width="23" height="77" rx="2" fill="#a65a4c"/><rect x="31" y="355" width="19" height="85" rx="2" fill="#d4b46d"/><rect x="54" y="369" width="21" height="71" rx="2" fill="#4f7065"/><rect x="79" y="358" width="24" height="82" rx="2" fill="#6b77a5"/><rect x="108" y="365" width="17" height="75" rx="2" fill="#9d627c"/><rect x="129" y="353" width="23" height="87" rx="2" fill="#e0d4bc"/><rect x="156" y="366" width="20" height="74" rx="2" fill="#526f76"/><rect x="181" y="359" width="22" height="81" rx="2" fill="#a64c45"/><rect x="208" y="372" width="18" height="68" rx="2" fill="#d5bb8c"/>
+    <rect x="3" y="524" width="24" height="76" rx="2" fill="#4f6f83"/><rect x="31" y="517" width="18" height="83" rx="2" fill="#b56b52"/><rect x="53" y="532" width="22" height="68" rx="2" fill="#d8c58d"/><rect x="79" y="522" width="23" height="78" rx="2" fill="#627b69"/><rect x="107" y="514" width="19" height="86" rx="2" fill="#9a5c78"/><rect x="130" y="529" width="22" height="71" rx="2" fill="#efe6d5"/><rect x="156" y="521" width="21" height="79" rx="2" fill="#566b97"/><rect x="181" y="532" width="23" height="68" rx="2" fill="#a85b4c"/><rect x="208" y="518" width="18" height="82" rx="2" fill="#d0ad6c"/>
+  </g>
+
+  <!-- Near wooden bookshelf, right. -->
+  <rect x="1315" y="45" width="330" height="820" rx="12" fill="url(#wood)"/>
+  <rect x="1315" y="45" width="330" height="820" fill="url(#grain)" opacity=".5"/>
+  <g fill="url(#shelfWood)">
+    <rect x="1335" y="120" width="280" height="18" rx="5"/><rect x="1335" y="280" width="280" height="18" rx="5"/><rect x="1335" y="440" width="280" height="18" rx="5"/><rect x="1335" y="600" width="280" height="18" rx="5"/><rect x="1335" y="760" width="280" height="18" rx="5"/>
+  </g>
+  <g>
+    <rect x="1350" y="42" width="22" height="78" rx="2" fill="#d4b46d"/><rect x="1376" y="35" width="19" height="85" rx="2" fill="#4f7065"/><rect x="1399" y="49" width="24" height="71" rx="2" fill="#a65a4c"/><rect x="1428" y="39" width="17" height="81" rx="2" fill="#6b77a5"/><rect x="1449" y="47" width="22" height="73" rx="2" fill="#efe6d5"/><rect x="1475" y="36" width="21" height="84" rx="2" fill="#9a5c78"/><rect x="1501" y="50" width="23" height="70" rx="2" fill="#566b97"/><rect x="1529" y="41" width="22" height="79" rx="2" fill="#d0ad6c"/>
+    <rect x="1352" y="202" width="20" height="78" rx="2" fill="#4f6f83"/><rect x="1377" y="196" width="23" height="84" rx="2" fill="#b56b52"/><rect x="1404" y="209" width="18" height="71" rx="2" fill="#d8c58d"/><rect x="1426" y="201" width="24" height="79" rx="2" fill="#627b69"/><rect x="1454" y="194" width="17" height="86" rx="2" fill="#9a5c78"/><rect x="1475" y="207" width="24" height="73" rx="2" fill="#efe6d5"/><rect x="1503" y="199" width="19" height="81" rx="2" fill="#a85b4c"/><rect x="1528" y="212" width="21" height="68" rx="2" fill="#d5bb8c"/>
+    <rect x="1350" y="363" width="24" height="77" rx="2" fill="#a65a4c"/><rect x="1378" y="355" width="18" height="85" rx="2" fill="#d4b46d"/><rect x="1400" y="369" width="22" height="71" rx="2" fill="#4f7065"/><rect x="1426" y="358" width="23" height="82" rx="2" fill="#6b77a5"/><rect x="1453" y="365" width="20" height="75" rx="2" fill="#9d627c"/><rect x="1477" y="353" width="22" height="87" rx="2" fill="#e0d4bc"/><rect x="1503" y="366" width="19" height="74" rx="2" fill="#526f76"/><rect x="1527" y="359" width="22" height="81" rx="2" fill="#a64c45"/>
+    <rect x="1352" y="524" width="23" height="76" rx="2" fill="#4f6f83"/><rect x="1379" y="517" width="18" height="83" rx="2" fill="#b56b52"/><rect x="1401" y="532" width="22" height="68" rx="2" fill="#d8c58d"/><rect x="1427" y="522" width="23" height="78" rx="2" fill="#627b69"/><rect x="1454" y="514" width="19" height="86" rx="2" fill="#9a5c78"/><rect x="1477" y="529" width="22" height="71" rx="2" fill="#efe6d5"/><rect x="1503" y="521" width="21" height="79" rx="2" fill="#566b97"/><rect x="1529" y="532" width="20" height="68" rx="2" fill="#d0ad6c"/>
+  </g>
+
+  <!-- Plants at floor level and on shelves. -->
+  <g fill="url(#leaf)" stroke="#3f5d4b" stroke-opacity=".25" stroke-width="1">
+    <path d="M250 554c-28 10-46 26-52 50 27-5 48-20 52-50Zm0 0c4-28 18-46 45-54-7 27-24 44-45 54Zm0 0c25-14 51-17 74-7-18 18-42 20-74 7Zm0 0c-4 28-18 48-43 60 3-29 19-49 43-60Z"/>
+    <path d="M1330 552c28 10 46 26 52 50-27-5-48-20-52-50Zm0 0c-4-28-18-46-45-54 7 27 24 44 45 54Zm0 0c-25-14-51-17-74-7 18 18 42 20 74 7Zm0 0c4 28 18 48 43 60-3-29-19-49-43-60Z"/>
+    <path d="M108 528c-12 5-20 14-24 27 14 0 23-8 24-27Zm4 0c4-15 13-24 27-28-3 15-12 24-27 28Zm-3 0c12-8 27-9 40-3-8 10-21 12-40 3Zm-2 5c0 15-4 27-14 38 0-16 4-28 14-38Z"/>
+  </g>
+  <g fill="#b58a63" opacity=".8"><ellipse cx="250" cy="607" rx="42" ry="12"/><ellipse cx="1332" cy="604" rx="45" ry="12"/></g>
+
+  <!-- Floor and reading room shadows. -->
+  <path d="M0 760h1600v140H0z" fill="#cbb69f" opacity=".16"/>
+  <ellipse cx="800" cy="850" rx="650" ry="65" fill="#49372b" opacity=".08"/>
+</svg>

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/uploads/
+data/pdfs/
+data/epubs/
+data/catalog-backups/
+data/notes-backups/
+data/enrichment.json

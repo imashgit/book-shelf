@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <title>本棚 — My Book Shelf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("book-shelf:theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}}catch(_){}</script>
+  <link rel="stylesheet" href="/static/style.css?v=20261208dark1">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="本棚ホーム">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 7.5c3.8-1.2 7.2-.6 10 1.4v16c-2.8-2-6.2-2.6-10-1.4v-16Zm20 0c-3.8-1.2-7.2-.6-10 1.4v16c2.8-2 6.2-2.6 10-1.4v-16Z"/><path d="M16 9v16"/></svg></span>
+        <span class="brand-name">本棚<span>MY BOOK SHELF</span></span>
+      </a>
+      <div class="sidebar-label">LIBRARY</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-view="all"><span class="nav-icon">▦</span>すべての本<span class="nav-count" id="all-count">—</span></button>
+        <button class="nav-item" data-view="owned"><span class="nav-icon">▤</span>所蔵中<span class="nav-count" id="owned-count">—</span></button>
+        <button class="nav-item" data-view="ebook"><span class="nav-icon">▥</span>PDF/EPUB<span class="nav-count" id="ebook-count">—</span></button>
+        <button class="nav-item" data-view="released"><span class="nav-icon">↗</span>手放した本<span class="nav-count" id="released-count">—</span></button>
+        <div class="nav-section-label">READING</div>
+        <button class="nav-item" data-view="Unread"><span class="nav-icon">◷</span>これから読む<span class="nav-count" id="unread-count">—</span></button>
+        <button class="nav-item" data-view="Read"><span class="nav-icon">✓</span>読了した本<span class="nav-count" id="read-count">—</span></button>
+        <button class="nav-item" data-view="Want to Read"><span class="nav-icon">♡</span>読みたい本</button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-label">YOUR SPACE</div>
+      <nav class="side-nav">
+        <button class="nav-item" id="trash-open-btn" aria-haspopup="dialog"><span class="nav-icon">⌫</span>ゴミ箱<span class="nav-count" id="trash-count">0</span></button>
+      </nav>
+      <div class="side-note"><span class="note-icon">✎</span><div><strong>読書ノート</strong><small>感想や気づきを残そう</small></div></div>
+      <div class="sidebar-bottom">
+        <div class="shelf-card"><div class="shelf-icon">✦</div><strong>今日も、1ページ。</strong><p>本との時間を、あなたらしく。</p><div class="mini-books"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="sidebar-foot">あなたの本棚を、もっと好きに。</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">My Library <span>/</span> <strong id="crumb-label">すべての本</strong></div>
+        <div class="top-actions">
+          <button class="lang-toggle" id="lang-toggle" type="button" aria-pressed="false" aria-label="言語切替">EN</button>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="ダークモードに切り替え" title="ダークモードに切り替え">
+            <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+            <span class="theme-toggle-label">ダーク</span>
+          </button>
+          <span class="save-state" id="save-state"><i></i>自動保存</span>
+          <button class="add-btn" id="add-open-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>蔵書を追加</span></button>
+          <button class="enrich-btn" id="enrich-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4M10.8 7v7m-3.5-3.5h7"/></svg><span>本の情報を補完</span></button>
+          <button class="export-btn" id="export-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>Excelに出力</button>
+          <button class="github-btn" id="github-open-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v5h14v-5"/></svg>GitHub</button>
+          <button class="help-btn" id="help-open-btn" type="button" aria-label="ヘルプ">ヘルプ</button>
+          <button class="stats-toggle" id="stats-toggle" type="button">統計を非表示</button>
+          <button class="avatar" aria-label="ユーザー">本</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="stats-bar" id="stats-bar" aria-label="蔵書の統計">
+          <div class="stat"><span>本棚の本</span><strong id="stat-total">—</strong></div>
+          <div class="stat"><span>所蔵中</span><strong id="stat-owned">—</strong></div>
+          <div class="stat"><span>手放した本</span><strong id="stat-released">—</strong></div>
+          <div class="stat"><span>読了率</span><strong id="stat-rate">—<small>%</small></strong></div>
+          <svg class="stats-tree" viewBox="0 0 40 56" aria-hidden="true">
+            <path d="M20 52V20"/>
+            <path d="M20 30C11 29 6 22 6 13c9 0 14 7 14 17Z"/>
+            <path d="M20 25c9-1 14-8 14-17-9 0-14 7-14 17Z"/>
+            <path d="M20 42c-6-.5-10-5-10-11 6 0 10 4 10 11Z"/>
+            <path d="M20 38c6-.5 10-5 10-11-6 0-10 4-10 11Z"/>
+          </svg>
+        </section>
+
+        <section class="library-section">
+          <div class="section-top">
+            <div><div class="eyebrow section-eyebrow">THE COLLECTION</div><h2 id="section-title">すべての本 <span id="shown-count"></span></h2></div>
+            <div class="toolbar">
+              <button class="section-add-btn ebook-add-btn" id="ebook-add-btn"><span>▤</span>PDF/EPUBを追加</button>
+              <button class="section-add-btn" id="section-add-btn"><span>＋</span>本を追加</button>
+              <input id="ebook-file-input" type="file" accept="application/pdf,application/epub+zip,.pdf,.epub" multiple hidden>
+              <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="タイトル・著者で検索"><kbd>/</kbd></label>
+              <select id="sort-select" aria-label="並び替え"><option value="title">タイトル順</option><option value="author">著者順</option><option value="recent">購入日が新しい順</option></select>
+              <button id="view-toggle" class="view-toggle" aria-label="表示を切替"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button>
+            </div>
+          </div>
+          <div class="filters">
+            <button class="filter-chip selected" data-filter="all">すべて <span id="chip-all">—</span></button>
+            <button class="filter-chip" data-filter="owned">所蔵中 <span id="chip-owned">—</span></button>
+            <button class="filter-chip filter-chip-sub" data-filter="paper">紙の本 <span id="chip-paper">—</span></button>
+            <button class="filter-chip filter-chip-sub" data-filter="digital">電子書籍 <span id="chip-digital">—</span></button>
+            <button class="filter-chip filter-chip-sub" data-filter="ebook">PDF/EPUB <span id="chip-ebook">—</span></button>
+            <button class="filter-chip" data-filter="released">手放した</button>
+            <span class="filter-separator"></span>
+            <button class="filter-chip" data-filter="Read">読了</button>
+            <button class="filter-chip" data-filter="Unread">未読</button>
+            <span class="filter-separator"></span>
+            <span class="results-label">ライブラリの本を表示中</span>
+          </div>
+          <div class="genre-browser" id="genre-browser">
+            <div class="genre-browser-head">
+              <div>
+                <span class="genre-browser-eyebrow">BROWSE BY GENRE</span>
+                <h3 class="genre-browser-title">ジャンルで探す</h3>
+              </div>
+              <label class="genre-search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
+                <input id="genre-search" type="search" placeholder="ジャンルを検索" autocomplete="off">
+              </label>
+            </div>
+            <div id="genre-chips" class="genre-chip-list" hidden></div>
+          </div>
+          <div id="daily-recommendation" class="daily-recommendation" hidden></div>
+          <div class="enrichment-status" id="enrich-status" role="status">Google Books・国立国会図書館サーチの情報で、空欄を補完できます。</div>
+          <div id="book-grid" class="book-grid" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state" hidden><div class="empty-icon">⌕</div><strong>本が見つかりませんでした</strong><p>検索条件を変えて、もう一度お試しください。</p></div>
+        </section>
+        <footer class="page-footer"><span>MADE FOR YOUR READING JOURNEY</span><span>小さな読書の記録を、大切に。</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <article class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <button class="modal-close" id="modal-close" aria-label="閉じる">×</button>
+      <div id="detail-content"></div>
+    </article>
+  </div>
+  <div class="modal-backdrop" id="image-preview-backdrop" hidden>
+    <article class="image-preview-modal" role="dialog" aria-modal="true" aria-label="添付画像のプレビュー">
+      <button class="modal-close" id="image-preview-close" aria-label="閉じる">×</button>
+      <img id="image-preview-img" src="" alt="本に添付された画像">
+    </article>
+  </div>
+  <div class="modal-backdrop" id="help-backdrop" hidden>
+    <article class="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <button class="modal-close" id="help-close" aria-label="閉じる">×</button>
+      <div id="help-content"></div>
+    </article>
+  </div>
+  <div class="modal-backdrop" id="github-backdrop" hidden>
+    <article class="github-modal" role="dialog" aria-modal="true" aria-labelledby="github-title">
+      <button class="modal-close" id="github-close" aria-label="閉じる">×</button>
+      <div class="github-heading">
+        <span class="github-mark">↥</span>
+        <div><div class="eyebrow"><span></span> BACKUP YOUR LIBRARY</div><h2 id="github-title">GitHubへ蔵書データを送る</h2></div>
+      </div>
+      <p class="github-intro">アプリのファイルと蔵書リスト、読書メモ、添付画像を指定したリポジトリへコミットし、PDF/EPUB本体はGitHub Releasesへ保存します。</p>
+      <div class="privacy-notice"><strong>送信する内容を確認してください</strong><p>タイトル・ISBNなどの蔵書データ、感想・要約、読書記録、アップロードした画像、PDF/EPUB本体、アプリのソースコードが含まれます。個人情報を含む場合は、必ず自分だけが閲覧できる<strong>Privateリポジトリ</strong>を指定してください。送信は下の確認チェックを入れて「Push」を押したときだけ行われます。</p></div>
+      <form id="github-form">
+        <label class="github-field">リポジトリ（owner/repository）<input id="github-repo" name="repo" placeholder="your-name/my-book-shelf" autocomplete="off" required></label>
+        <label class="github-field">ブランチ<input id="github-branch" name="branch" value="main" autocomplete="off" required></label>
+        <label class="github-field">Fine-grained Personal Access Token<input id="github-token" name="token" type="password" placeholder="保存済みの場合は空欄のままでOK" autocomplete="new-password"></label>
+        <div class="token-help">Fine-grained tokenには対象リポジトリの <b>Contents: Read and write</b> が必要です（PDF/EPUBのReleases保存も含みます）。<a href="https://github.com/settings/personal-access-tokens/new?type=beta" target="_blank" rel="noopener noreferrer">GitHubでトークンを作成 ↗</a></div>
+        <div class="github-config-state" id="github-config-state">未設定</div>
+        <div class="github-buttons">
+          <button type="submit" class="github-save" id="github-save">設定を保存</button>
+          <button type="button" class="github-remove" id="github-remove" hidden>連携を解除</button>
+        </div>
+        <label class="github-consent"><input type="checkbox" id="github-consent"><span>上記の蔵書・読書データを <b id="consent-repo">未設定</b> へ送信することを確認しました。</span></label>
+        <button type="button" class="github-push" id="github-push" disabled>↥ リポジトリへ Push</button>
+        <div class="github-result" id="github-result" role="status"></div>
+      </form>
+    </article>
+  </div>
+  <div class="modal-backdrop" id="add-backdrop" hidden>
+    <article class="add-modal" role="dialog" aria-modal="true" aria-labelledby="add-title">
+      <button class="modal-close" id="add-close" aria-label="閉じる">×</button>
+      <div class="github-heading">
+        <span class="github-mark">＋</span>
+        <div><div class="eyebrow"><span></span> ADD TO YOUR SHELF</div><h2 id="add-title">蔵書を追加</h2></div>
+      </div>
+      <p class="github-intro">ISBNかタイトルを入れて「書誌情報を取得」を押すと、著者・出版社・表紙などを自動入力できます。タイトルだけでも追加できます。</p>
+      <form id="add-form" class="add-form">
+        <div class="add-grid">
+          <label class="add-field wide">タイトル<input id="add-title-input" name="title" maxlength="500" placeholder="本のタイトル" autocomplete="off"></label>
+          <label class="add-field">著者<input id="add-author" name="author" maxlength="500" placeholder="著者名" autocomplete="off"></label>
+          <label class="add-field">ISBN<input id="add-isbn" name="isbn" maxlength="30" placeholder="978-4-…" inputmode="numeric" autocomplete="off"></label>
+          <label class="add-field">出版社<input id="add-publisher" name="publisher" maxlength="300" placeholder="出版社" autocomplete="off"></label>
+          <label class="add-field">出版日<input id="add-published" name="published" maxlength="50" placeholder="2024-04-01 / 2024" autocomplete="off"></label>
+          <label class="add-field">ページ数<input id="add-pages" name="pages" maxlength="50" placeholder="256" inputmode="numeric" autocomplete="off"></label>
+          <label class="add-field">言語<input id="add-language" name="language" maxlength="50" placeholder="日本語" autocomplete="off"></label>
+          <label class="add-field">ジャンル<input id="add-genre" name="genre" maxlength="300" placeholder="小説・ビジネス書など" autocomplete="off"></label>
+          <label class="add-field">形式<select id="add-format" name="format"><option value="Physical">紙の本</option><option value="Digital">電子書籍</option></select></label>
+          <label class="add-field">読書状況<select id="add-read-status" name="readStatus"><option value="Unread">これから読む</option><option value="Read">読了した</option><option value="Want to Read">読みたい</option></select></label>
+          <label class="add-field">所蔵状況<select id="add-ownership" name="ownership"><option value="Owned">所蔵中</option><option value="Sold">手放した</option></select></label>
+          <label class="add-field">購入日<input id="add-bought" name="bought" type="date" autocomplete="off"></label>
+          <label class="add-field">購入先<input id="add-store" name="store" maxlength="200" placeholder="Amazon、書店など" autocomplete="off"></label>
+          <label class="add-field">本の状態<input id="add-condition" name="condition" maxlength="200" placeholder="Like New など" autocomplete="off"></label>
+          <label class="add-field wide">メモ<textarea id="add-notes" name="notes" maxlength="20000" rows="2" placeholder="この本についてのメモ（あとから詳細画面でも編集できます）"></textarea></label>
+        </div>
+        <label class="add-check"><input type="checkbox" id="add-lookup" checked><span>追加時にGoogle Books・国立国会図書館サーチで書誌情報と表紙を自動検索する</span></label>
+        <div class="add-actions">
+          <button type="button" class="add-lookup-btn" id="add-lookup-btn">⌕ 書誌情報を取得</button>
+          <button type="submit" class="add-save" id="add-save">＋ 本棚に追加</button>
+        </div>
+        <div class="add-result" id="add-result" role="status"></div>
+      </form>
+    </article>
+  </div>
+  <div class="modal-backdrop" id="trash-backdrop" hidden>
+    <article class="trash-modal" role="dialog" aria-modal="true" aria-labelledby="trash-title">
+      <button class="modal-close" id="trash-close" aria-label="閉じる">×</button>
+      <div class="github-heading">
+        <span class="github-mark">⌫</span>
+        <div><div class="eyebrow"><span></span> RECENTLY DELETED</div><h2 id="trash-title">ゴミ箱</h2></div>
+      </div>
+      <p class="github-intro">削除した本はここに一時保存されます。誤って削除した場合は「元に戻す」で、メモや読書履歴と一緒に復元できます。</p>
+      <div class="trash-list" id="trash-list"></div>
+      <div class="trash-empty" id="trash-empty" hidden>
+        <div class="empty-icon">⌫</div>
+        <strong>ゴミ箱は空です</strong>
+        <p>本の詳細画面から「この本を削除」を選ぶと、ここに移動します。</p>
+      </div>
+      <div class="trash-result" id="trash-result" role="status"></div>
+    </article>
+  </div>
+  <div class="reader-backdrop" id="epub-reader-backdrop" hidden>
+    <article class="epub-reader" role="dialog" aria-modal="true" aria-labelledby="epub-reader-title">
+      <header class="epub-reader-bar">
+        <div class="epub-reader-heading">
+          <span class="eyebrow"><span></span> EPUB READER</span>
+          <strong id="epub-reader-title">—</strong>
+        </div>
+        <div class="epub-reader-actions">
+          <button type="button" id="epub-prev" aria-label="前のページ">‹</button>
+          <span id="epub-location">—</span>
+          <button type="button" id="epub-next" aria-label="次のページ">›</button>
+          <button type="button" id="epub-close" aria-label="閉じる">×</button>
+        </div>
+      </header>
+      <div class="epub-reader-stage">
+        <div id="epub-viewer"></div>
+        <div class="epub-reader-loading" id="epub-reader-loading">読み込み中…</div>
+      </div>
+    </article>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/static/vendor/jszip.min.js"></script>
+  <script src="/static/vendor/epub.min.js"></script>
+  <script src="/static/i18n.js?v=4"></script>
+  <script src="/static/help-data.js?v=4"></script>
+  <script src="/static/app.js?v=40261207ebook17"></script>
+</body>
+</html>
