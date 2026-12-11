@@ -9,6 +9,17 @@
 - 蔵書データは `data/` 配下のJSONファイルで管理されます（初期状態では架空のサンプルデータのみ含みます）。
 - 機能：表紙画像付きの本棚、タイトル・著者・ISBN検索、読了状況フィルター、本の追加・削除（ゴミ箱）、読書メモ・読書記録、画像アップロード、PDF/EPUB取り込み、GitHub連携Push、ダークモード、多言語化（日本語/English）。
 
+## スクリーンショット / Screenshots
+
+| 日本語 (JA) | English (EN) |
+|---|---|
+| ![Book Shelf - Japanese UI](docs/images/screenshot-ja.jpg) | ![Book Shelf - English UI](docs/images/screenshot-en.jpg) |
+
+| ヘルプ（日本語） / Help (JA) |
+|---|
+| ![Help modal](docs/images/screenshot-help-ja.jpg) |
+
+
 ## セットアップ
 
 ### Ubuntu / Debian など（Linux）
