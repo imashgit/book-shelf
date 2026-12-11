@@ -1,7 +1,7 @@
 # My Book Shelf（本棚）— 公開用プロジェクト
 
 本プロジェクトは、蔵書・読書記録をブラウザ上で管理するアプリ「My Book Shelf（本棚）」の公開用スリントです。
-非営利（Non-Commercial）ライセンスの下で提供されます。ライセンス全文は [LICENSE](LICENSE) を参照してください。
+[PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/) の下で提供されます。ライセンス全文は [LICENSE](LICENSE) を参照してください。
 
 ## 概要
 
@@ -86,7 +86,7 @@
 
 ## ライセンスと注意事項
 
-本ソフトウェアは非営利（Non-Commercial）ライセンスの下で提供されます。商用利用は禁止です。詳細は [LICENSE](LICENSE) を参照してください。
+本ソフトウェアは [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/)（非営利ライセンス）の下で提供されます。商用利用はライセンスで許可される範囲を除きできません。詳細は [LICENSE](LICENSE) を参照してください。
 
 - 本ソフトウェアの利用によって生じたデータの消失・破損やいかなる損害についても、開発者は責任を負いません。
 - 定期的なバックアップを推奨します。
@@ -96,7 +96,7 @@
 ---
 # My Book Shelf (My Book Shelf) — Public Project
 
-This project is the clean skeleton of the "My Book Shelf" book-and-reading-record app, distributed under a Non-Commercial license. See [LICENSE](LICENSE) for the full license text.
+This project is the clean skeleton of the "My Book Shelf" book-and-reading-record app, distributed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/). See [LICENSE](LICENSE) for the full license text.
 
 ## Overview
 
@@ -170,7 +170,7 @@ The in-app "Help" shows basic usage, data specification, troubleshooting, and li
 
 ## License and disclaimer
 
-This software is distributed under a Non-Commercial license. Commercial use is prohibited. See [LICENSE](LICENSE) for details.
+This software is distributed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/). Commercial use is not permitted except as allowed by the license. See [LICENSE](LICENSE) for details.
 
 - The developer is not liable for data loss or damage, or any other damage arising from the use of this software.
 - Regular backups are recommended.
